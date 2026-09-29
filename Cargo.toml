@@ -1,0 +1,25 @@
+[package]
+name = "honeytokens"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.75"
+license = "Apache-2.0"
+description = "Reference implementation, not maintained. Claude Inference hooks endpoint that denies any request whose transcript contains a listed string"
+repository = "https://github.com/anthropics/honeytokens"
+publish = true
+
+[badges]
+maintenance = { status = "as-is" }
+
+[dependencies]
+aho-corasick = "1"
+base64 = "0.22"
+hmac = "0.12"
+sha2 = "0.10"
+httparse = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+# A panic ends the whole process, so that a supervisor restarts it, not one worker thread silently.
+panic = "abort"
